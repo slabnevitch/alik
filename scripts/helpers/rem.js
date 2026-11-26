@@ -24,8 +24,8 @@ function rem() {
   // Стандартное масштабирование
   // let fontSize = 10.8 * koeff; // Базовый размер для десктопов (1920x1080 в большую и меньшую сторону)
   let fontSize = 16 * koeff; // Базовый размер для десктопов (1920x1080 в большую и меньшую сторону)
-  console.log(koeff)
-  console.log(fontSize)
+  // console.log(koeff)
+  // console.log(fontSize)
   // Кастомное мастшабирование для определенных устройств
   if (width <= 1600) fontSize = 16.2 * koeff;    // Большие ноутбуки
   if (width <= 1400) fontSize = 17.7 * koeff;  // Средние ноутбуки
@@ -33,10 +33,11 @@ function rem() {
   if (width <= 1200) fontSize = 18.2 * koeff;    // Большие планшеты
   if (width <= 1100) fontSize = 17.2 * koeff;    // Средние планшеты
   if (width <= 960) fontSize = 15.2 * koeff;     // Маленькие планшеты
-  if (width <= 576) fontSize = 15.2;             // Мобильные устройства (фиксированный размер)
+  if (width <= 767.98) fontSize = 16;             // Мобильные устройства (фиксированный размер)
 
   // Для примера
   // if (width <= 1920 && height <= 1080) fontSize = 15 * koeff;  // С высотой
+  if (width > 1920) fontSize = 16;  // Кастомная настройка для 2K+
   // if (width > 2560) fontSize = 12 * koeff;  // Кастомная настройка для 2K+
 
   setFontSize(fontSize);

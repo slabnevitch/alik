@@ -1,0 +1,115 @@
+{% extends "templates/layouts/base.twig" %}
+
+{% set title = "Blogpage" %}
+
+{% set pageName = "blogpage" %}
+
+{% block content %}
+	<div class="blogpage">
+		<article class="blogpage__content">
+			<div class="blogpage__wrapper">
+				<div class="blogpage__header">
+					<div class="blogpage__blockhead">
+						<h1 class="blogpage__title">How to Build a Stunning Website with Framer</h1>
+						<div class="blogpage__subtite">Learn how to create an impressive website using Framer with our step-by-step guide.</div>
+					</div>
+					<a href="#steps" class="btn-downtext">
+						<span class="scroll-down blur-border">
+							<i class="icon-font arrow-down"></i>
+						</span>
+						REad More
+					</a>
+				</div>
+				<div class="blogpage__info info-blogpage">
+					{% set infos = [{k:'Date', v:'23rd Aug 2023'},{k:'Category', v:'Web Design'},{k:'Reading time', v:'5 Min'}] %}
+					{% for item in infos %}
+						<div class="info-blogpage__item blur-border">
+							<div class="info-blogpage__key label">{{item.k}}</div>
+							
+							{% if item.k=='Date' %}
+								<time date-time="23-08-2023" class="info-blogpage__val label">{{item.v}}</time>
+
+							{% elseif item.k=='Category' %}
+								<a href="@" date-time="23-08-2023" class="info-blogpage__val label">{{item.v}}</a>
+							{% else %}
+								<div class="info-blogpage__val label">{{item.v}}</div>
+							{% endif %}
+						</div>
+						
+					{% endfor %}
+				</div>
+				<figure class="blogpage__media">
+					<img src="/src/assets/img/blog/6.jpg" alt="img" class="blogpage__img">
+				</figure>
+				<div class="blogpage__body">
+					<section>
+						<h2>Elit ullamcorper dignissim</h2>
+						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Elit ullamcorper dignissim cras tincidunt. Enim neque volutpat ac tincidunt vitae. Dictum at tempor commodo ullamcorper a lacus vestibulum sed. Condimentum mattis pellentesque id nibh tortor id. Nisl condimentum id venenatis a condimentum. Nunc sed blandit libero volutpat sed. Tristique sollicitudin nibh sit amet commodo. Sit amet justo donec enim diam vulputate ut pharetra. Quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper. Massa vitae tortor condimentum lacinia quis vel. Hendrerit dolor magna eget est lorem ipsum dolor. Mollis aliquam ut porttitor leo a diam sollicitudin tempor id. Suspendisse faucibus interdum posuere lorem ipsum dolor sit amet consectetur.</p>
+					</section>
+					<section>
+						<h3>Hendrerit dolor magna</h3>
+						<p>Tristique sollicitudin nibh sit amet commodo. Sit amet justo donec enim diam vulputate ut pharetra. Quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper. Massa vitae tortor condimentum lacinia quis vel. Hendrerit dolor magna eget est lorem ipsum dolor. Mollis aliquam ut porttitor leo a diam sollicitudin tempor id. Suspendisse faucibus interdum posuere.</p>
+					</section>
+					<section>
+						<h3>Hendrerit dolor magna</h3>
+						<p>Tristique sollicitudin nibh sit amet commodo. Sit amet justo donec enim diam vulputate ut pharetra. Quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper. Massa vitae tortor condimentum lacinia quis vel. Hendrerit dolor magna eget est lorem ipsum dolor. Mollis aliquam ut porttitor leo a diam sollicitudin tempor id. Suspendisse faucibus interdum posuere.</p>
+					</section>
+				</div>
+				<div class="blogpage__author author-blogpage ">
+					<div class="author-blogpage__content blur-border">
+						<div class="author-blogpage__title">Conclusion</div>
+						<div class="author-blogpage__text">
+							Quis imperdiet massa tincidunt nunc pulvinar sapien et ligula ullamcorper. Massa vitae tortor condimentum lacinia quis vel. Hendrerit dolor magna eget est lorem ipsum dolor. Mollis aliquam ut porttitor leo a diam sollicitudin tempor id. 
+						</div>
+						<div class="author-blogpage__body body-author-blogpage ">
+							<figure class="body-author-blogpage__media">
+								<img src="/src/assets/img/arik-img.jpg" alt="" class="body-author-blogpage__img">
+							</figure>
+							<div class="body-author-blogpage__content">
+								<div class="body-author-blogpage__name">Arik Andersson</div>
+								<div class="body-author-blogpage__role">Framer Expert</div>
+							</div>
+						</div>
+						
+					</div>
+					<ul class="author-blogpage__socials soc-block">
+						{% for key, value in site.arikSocials %}
+							{% if key < 3 %}
+								<li class="soc-block__item">
+									<a href="#" target="_blank" class="blur-border soc-block__link icon-font {{ value.icon }}">{{value.title}}<i class="soc-block__arrow icon-font arrrow-r-t"></i></a>
+								</li>	
+							{% endif %}
+						{% endfor %}
+					</ul>
+				</div>
+			</div>
+		</article>
+		<div class="blog__cards">
+			<div class="cards__wrapper">
+				<div class="selworks__header">
+					{{ mixins.blockhead(false, 'Related', 'News', false, 'selworks__blockhead') }}
+					<a href="#" class="selworks__see-all btn btn--arrow-round">See all</a>
+				</div>
+				<div class="cards-container">
+					{% for key, value in site.blog %}
+						<article class="blog-card blur-border">
+							<a href="#" class="blog-card__img-link">
+								<img src="/src/assets/img/blog/{{key + 1}}.jpg" alt="" class="blog-card__img">
+							</a>
+							<div class="blog-card__body">
+								<time date-time="23-08-2023" class="card__time">23rd Aug 2023</time>
+								<h4 class="blog-card__title">
+									<a href="#" class="blog-card__title-link">{{value.title}}</a>
+								</h4>
+								<div class="blog-card__text">
+									<p>{{value.text}}</p>
+								</div>
+							</div>
+							<a href="#" class="blog-card__category blur-border">webdesign</a>
+						</article>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
