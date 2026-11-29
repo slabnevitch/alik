@@ -42,9 +42,9 @@
         transform: rotate(-180deg);
       }
 
-      @include min-screen($xs){
-        display: none;
-      }
+      // @include min-screen($xs){
+      //   display: none;
+      // }
     }
 
     &::marker,

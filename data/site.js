@@ -231,5 +231,46 @@ export default {
 			title: 'The art of SEO writing: How to write content that ranks on Google',
 			text: "Optimize your website with expert tips on writing content that ranks high on Google."
 		}
+	],
+	pricingServices: [
+		{
+			title: 'lite',
+			price: '$3900.00',
+			text: 'Affordable web design package with a custom design, CMS integration, and responsive design for small businesses and startups.',
+			services: [
+				'Concept',
+				'Strategy',
+				'Webdesign',
+				'Prototype'
+			]
+		},
+		{
+			title: 'Premium',
+			price: '$6900.00',
+			text: 'Comprehensive web design package with UX/UI design, interactive prototype, Framer development, and CMS integration for medium businesses.',
+			services: [
+				'Concept',
+				'Strategy',
+				'Webdesign',
+				'Prototype'
+			]
+		},
+		{
+			title: 'Gold',
+			price: '$9900.00',
+			text: 'Elite web design package with SEO optimization, research, and SEO support for businesses looking to dominate their market.',
+			services: [
+				'Webdesign',
+				'Development',
+				'Content',
+				'SEO' 
+			]
+		}
+	],
+	faqSpollers: [ 
+		'What is the typical turnaround time for a website project?',
+		'Can you help with website maintenance and updates after the project is completed?',
+		'How do you ensure that my website will be optimized for search engines?',
+		'What is your process for website design and development?'
 	]
 };

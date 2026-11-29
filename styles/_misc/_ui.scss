@@ -426,6 +426,9 @@ line-height: 180%;
   @include adaptive-value('font-size', 48, 34, 1);
 line-height: 1.1;
 color:$textDefault;
+  span{
+    font-family: $gamb;
+  }
 }
 .form__input {
   height: 53px;
